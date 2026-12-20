@@ -1,0 +1,1830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Little Universe — Neet & Mitali</title>
+
+<style>
+:root {
+    --pink: #ff9dc9;
+    --blush: #ffd5e5;
+    --purple: #20132f;
+    --night: #090611;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--night);
+    color: var(--blush);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 20%, #51345e66, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, #68234b44, transparent 50%),
+        linear-gradient(160deg, #090611, #20132f, #090611);
+    z-index: -2;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    color: white;
+    border: 1px solid #ffc1dd66;
+    background: linear-gradient(135deg, #a43d79, #713a85);
+    padding: 15px 27px;
+    border-radius: 50px;
+    font-size: 16px;
+    margin: 15px 5px;
+    box-shadow: 0 0 25px #ff79b722;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px #ff79b766;
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 76px);
+    font-weight: normal;
+    line-height: 1.15;
+    color: var(--pink);
+    text-shadow: 0 0 35px #ff79b744;
+    margin: 25px 0;
+}
+
+h2 {
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+p {
+    font-size: clamp(17px, 3.5vw, 21px);
+    line-height: 1.85;
+    max-width: 680px;
+    margin: 20px auto;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 11px;
+    color: #e88bb5;
+    line-height: 2;
+}
+
+.small {
+    font-size: 13px;
+    opacity: .75;
+}
+
+.scene {
+    display: none;
+    min-height: 100svh;
+    padding: 60px 22px 120px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.scene.active {
+    display: flex;
+    animation: cinematic 1.4s ease both;
+}
+
+@keyframes cinematic {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 10px white;
+    }
+}
+
+.shooting {
+    position: absolute;
+    width: 110px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, white);
+    animation: shoot 2s linear forwards;
+}
+
+@keyframes shoot {
+    from {
+        transform: rotate(-35deg);
+        opacity: 1;
+    }
+    to {
+        transform: translate(-500px, 350px) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--pink);
+    box-shadow: 0 0 15px var(--pink);
+    transition: width .8s;
+    z-index: 100;
+}
+
+#chapter {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #e88bb5;
+    z-index: 100;
+}
+
+.music-control {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 100;
+    background: #20132fee;
+    border: 1px solid #ff9dc944;
+    font-size: 13px;
+    padding: 12px 18px;
+}
+
+/* Moonlit entrance */
+
+.moon {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff5ed, #f5c5df 60%, #bd7da7);
+    box-shadow:
+        0 0 35px #ffd5e588,
+        0 0 100px #e88bb555,
+        0 0 180px #e88bb533;
+    margin: 25px auto;
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.envelope {
+    width: 220px;
+    height: 145px;
+    position: relative;
+    background: #d98eb3;
+    border-radius: 7px;
+    padding: 0;
+    margin: 45px auto 20px;
+    perspective: 800px;
+    box-shadow: 0 0 50px #ff9dc944;
+}
+
+.envelope .paper {
+    position: absolute;
+    left: 8%;
+    top: 10px;
+    width: 84%;
+    height: 120px;
+    background: #fff0e9;
+    color: #a43d79;
+    padding: 20px 10px;
+    border-radius: 5px;
+    transition: transform 1s .3s;
+}
+
+.envelope .front {
+    position: absolute;
+    inset: 0;
+    background: #e69abb;
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+.envelope .flap {
+    position: absolute;
+    inset: 0;
+    background: #ffd0e3;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 3;
+}
+
+.envelope .seal {
+    position: absolute;
+    left: 43%;
+    top: 44%;
+    font-size: 30px;
+    z-index: 4;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .paper {
+    transform: translateY(-85px);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+/* Snapchat-inspired scene */
+
+.phone {
+    width: min(340px, 94vw);
+    border: 5px solid #b47caa;
+    border-radius: 36px;
+    background: #100c1c;
+    overflow: hidden;
+    box-shadow: 0 0 60px #e88bb533;
+    text-align: left;
+    margin: 25px auto;
+}
+
+.phone-header {
+    padding: 20px;
+    border-bottom: 1px solid #ffffff22;
+    color: #ffd5e5;
+    background: #241830;
+}
+
+.messages {
+    min-height: 300px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bubble {
+    padding: 13px 18px;
+    border-radius: 20px;
+    max-width: 90%;
+    line-height: 1.5;
+    font-size: 16px;
+    animation: cinematic .6s both;
+}
+
+.sent {
+    align-self: flex-end;
+    background: #8f4178;
+}
+
+.received {
+    align-self: flex-start;
+    background: #392c50;
+}
+
+.chat-note {
+    text-align: center;
+    font-size: 12px;
+    opacity: .7;
+    margin-top: 10px;
+}
+
+/* Interactive constellation */
+
+.constellation {
+    width: min(420px, 90vw);
+    margin: 20px auto;
+    overflow: visible;
+}
+
+.constellation circle {
+    fill: #ffd5e5;
+    filter: drop-shadow(0 0 7px #ff9dc9);
+    cursor: pointer;
+    transition: .5s;
+}
+
+.constellation circle.lit {
+    fill: #ff69ad;
+    filter: drop-shadow(0 0 14px #ff69ad);
+}
+
+.constellation line {
+    stroke: #ff9dc9;
+    stroke-width: 1.5;
+    opacity: .3;
+    transition: opacity .8s;
+}
+
+.constellation.complete line {
+    opacity: 1;
+}
+
+#starMessage {
+    min-height: 100px;
+    max-width: 550px;
+    color: #ffd5e5;
+}
+
+.star-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+.star-controls button {
+    padding: 10px 15px;
+    font-size: 13px;
+    margin: 3px;
+}
+
+/* Magical love jar */
+
+.jar {
+    position: relative;
+    width: 190px;
+    height: 240px;
+    border: 3px solid #ffc9e388;
+    border-radius: 30px 30px 55px 55px;
+    background: linear-gradient(135deg, #ffffff18, #e88bb533, #ffffff08);
+    box-shadow:
+        inset 0 0 25px #ffffff22,
+        0 0 45px #ff9dc944;
+    margin: 40px auto 20px;
+    padding: 0;
+    animation: float 4s ease-in-out infinite;
+}
+
+.jar::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 35px;
+    top: -30px;
+    left: 17px;
+    border-radius: 8px;
+    background: linear-gradient(#d5ac91, #977059);
+    border: 2px solid #e5c2a6;
+}
+
+.jar-label {
+    position: absolute;
+    top: 80px;
+    left: 15px;
+    right: 15px;
+    padding: 15px 8px;
+    background: #ffe6ec;
+    color: #9d3d70;
+    border-radius: 8px;
+    font-size: 20px;
+    transform: rotate(-5deg);
+    z-index: 2;
+}
+
+.jar-heart {
+    position: absolute;
+    color: #ff9dc9;
+    font-size: 28px;
+    text-shadow: 0 0 15px #ff9dc9;
+}
+
+#loveNote {
+    max-width: 500px;
+    min-height: 110px;
+    padding: 25px;
+    border-radius: 4px;
+    background: #fff0e7;
+    color: #8e4166;
+    box-shadow: 0 0 35px #ff9dc933;
+    transform: rotate(-1deg);
+    font-style: italic;
+    line-height: 1.8;
+    font-size: 20px;
+    margin: 25px auto 10px;
+}
+
+/* Handwritten love letter */
+
+.letter-paper {
+    width: min(650px, 95vw);
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 34px,
+            #ad786a13 35px
+        ),
+        linear-gradient(135deg, #fff3e5, #f5d9cf);
+    color: #69384e;
+    border-radius: 3px;
+    padding: 35px clamp(20px, 5vw, 55px);
+    text-align: left;
+    box-shadow: 0 15px 70px #0007;
+    position: relative;
+    transform: rotate(-1deg);
+    margin: 25px auto;
+}
+
+.letter-paper::before {
+    content: "♡";
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 38px;
+    color: #b9587e;
+}
+
+.letter-paper h2 {
+    font-style: italic;
+    color: #a43d79;
+}
+
+.letter-paper p {
+    font-family: "Segoe Print", "Bradley Hand", cursive;
+    font-size: clamp(16px, 3.4vw, 20px);
+    line-height: 1.85;
+    white-space: pre-wrap;
+}
+
+.signature {
+    font-style: italic;
+    font-size: 30px;
+    text-align: right;
+    color: #a43d79;
+}
+
+/* Future scrapbook */
+
+.scrapbook {
+    width: min(780px, 100%);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin: 30px auto;
+}
+
+.polaroid {
+    background: #fff2e9;
+    padding: 12px 12px 20px;
+    color: #743b58;
+    box-shadow: 0 8px 25px #0006;
+    border-radius: 3px;
+    transform: rotate(-3deg);
+    transition: .4s;
+    margin: 0;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0) scale(1.04);
+}
+
+.memory-art {
+    height: 135px;
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+    background: linear-gradient(145deg, #ebadc8, #b2a0d2);
+    border-radius: 2px;
+}
+
+.polaroid strong {
+    display: block;
+    font-size: 18px;
+    margin-top: 14px;
+}
+
+.polaroid small {
+    display: block;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* Virtual hug */
+
+.hug-area {
+    margin: 30px auto;
+    max-width: 350px;
+}
+
+.hug-heart {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    font-size: 90px;
+    padding: 0;
+    touch-action: none;
+    user-select: none;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+    70% { transform: scale(1.12); }
+}
+
+.hug-track {
+    width: 220px;
+    height: 7px;
+    background: #ffffff22;
+    border-radius: 10px;
+    margin: 15px auto;
+    overflow: hidden;
+}
+
+#hugFill {
+    height: 100%;
+    width: 0;
+    background: #ff9dc9;
+    box-shadow: 0 0 15px #ff9dc9;
+}
+
+/* Cinematic finale */
+
+#scene7 {
+    background: radial-gradient(ellipse at center, #36152d66, transparent 65%);
+}
+
+.finale-heart {
+    width: min(390px, 90vw);
+    margin: 20px auto;
+}
+
+.finale-heart circle {
+    fill: #ffb6d9;
+    filter: drop-shadow(0 0 5px #ff69ad);
+    animation: twinkle 2s infinite alternate;
+}
+
+.finale-line {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.3s, transform 1.3s;
+}
+
+.finale-line.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#finalWords {
+    max-width: 680px;
+}
+
+#finalButtons {
+    display: none;
+}
+
+.infinity {
+    font-size: 65px;
+    color: #ff9dc9;
+    text-shadow: 0 0 30px #ff9dc9;
+}
+
+/* Floating petals and fireworks */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: rise linear forwards;
+    z-index: 0;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: .8;
+    }
+    to {
+        transform: translateY(-115vh) rotate(90deg);
+        opacity: 0;
+    }
+}
+
+.firework {
+    position: fixed;
+    pointer-events: none;
+    z-index: 200;
+    animation: burst 2.5s ease-out forwards;
+}
+
+@keyframes burst {
+    from {
+        transform: translate(0, 0) scale(.3);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--x), var(--y)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .scene { padding-top: 70px; }
+    .scrapbook { gap: 12px; }
+    .memory-art { height: 105px; font-size: 42px; }
+    .polaroid { padding: 8px 8px 15px; }
+    .polaroid strong { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky" aria-hidden="true"></div>
+<div id="progress"></div>
+<div id="chapter">01 / 07</div>
+
+<audio id="music" src="song.mp3" loop preload="auto"></audio>
+<audio id="voice" src="voice.mp3" preload="none"></audio>
+
+<button class="music-control" id="musicButton" onclick="toggleMusic()">
+    ♫ Play music
+</button>
+
+<!-- SCENE 1: MOONLIT ENTRANCE -->
+
+<section class="scene active" id="scene1">
+
+    <div class="moon" aria-hidden="true"></div>
+
+    <div class="eyebrow">
+        A little universe made for you
+    </div>
+
+    <h1>Hey, Mitali...</h1>
+
+    <p>
+        I know we say "I love you" to each other
+        every day on calls.
+    </p>
+
+    <p>
+        But tonight, I wanted you to experience
+        those three little words differently.
+    </p>
+
+    <button class="envelope" id="envelope"
+            onclick="openEnvelope()"
+            aria-label="Open your love letter">
+
+        <span class="paper">
+            For my favourite person.<br><br>
+            Your Neet ♡
+        </span>
+
+        <span class="front"></span>
+        <span class="flap"></span>
+        <span class="seal">💗</span>
+
+    </button>
+
+    <button onclick="openEnvelope()">
+        Open my heart 💌
+    </button>
+
+    <p class="small">
+        A little surprise from your Neet.
+    </p>
+
+</section>
+
+<!-- SCENE 2: THE FIRST HI -->
+
+<section class="scene" id="scene2">
+
+    <div class="eyebrow">Where everything began</div>
+
+    <h1>One little Hi.</h1>
+
+    <div class="phone">
+
+        <div class="phone-header">
+            👻 &nbsp; Our Snapchat story
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+    </div>
+
+    <p>
+        Who knew that one little conversation
+        would bring someone so beautiful
+        into my life?
+    </p>
+
+    <h2>
+        If I could start all over again,
+        I'd still choose that same Hi.
+    </h2>
+
+    <button onclick="showScene(3)">
+        Look at our little universe ✨
+    </button>
+
+</section>
+
+<!-- SCENE 3: OUR CONSTELLATION -->
+
+<section class="scene" id="scene3">
+
+    <div class="eyebrow">Written in the stars</div>
+
+    <h1>Our constellation.</h1>
+
+    <p>
+        Every little moment brought us
+        a little closer together.
+    </p>
+
+    <svg class="constellation" id="constellation"
+         viewBox="0 0 320 290"
+         aria-hidden="true">
+
+        <g id="constellationLines"></g>
+        <g id="constellationStars"></g>
+
+        <text x="160" y="125"
+              fill="#ffd5e5"
+              font-family="Georgia"
+              font-size="20"
+              text-anchor="middle">
+            Neet &amp; Mitali
+        </text>
+
+        <text x="160" y="155"
+              fill="#ff9dc9"
+              font-size="25"
+              text-anchor="middle">
+            ∞
+        </text>
+
+    </svg>
+
+    <p class="small">
+        Tap the stars or the memories below.
+    </p>
+
+    <div class="star-controls" id="starControls"></div>
+
+    <div id="starMessage" aria-live="polite">
+        <p>Every star has a little story.</p>
+    </div>
+
+    <button onclick="showScene(4)">
+        I have something for you 💗
+    </button>
+
+</section>
+
+<!-- SCENE 4: LOVE JAR -->
+
+<section class="scene" id="scene4">
+
+    <div class="eyebrow">Fifty little reminders</div>
+
+    <h1>A jar full of love.</h1>
+
+    <p>
+        Whenever you need a little smile,
+        there's a piece of my heart waiting for you.
+    </p>
+
+    <button class="jar" id="jar"
+            onclick="newLoveNote()"
+            aria-label="Reveal a love note">
+
+        <span class="jar-label">
+            For Mitali ♡
+        </span>
+
+    </button>
+
+    <div id="loveNote" aria-live="polite">
+        Tap the jar to discover a little love note.
+    </div>
+
+    <p class="small" id="noteCount">
+        0 of 50 little notes discovered
+    </p>
+
+    <button onclick="newLoveNote()">
+        Another little note 💕
+    </button>
+
+    <button onclick="showScene(5)">
+        A letter from my heart 💌
+    </button>
+
+</section>
+
+<!-- SCENE 5: HANDWRITTEN LETTER -->
+
+<section class="scene" id="scene5">
+
+    <div class="eyebrow">Words I want you to keep</div>
+
+    <h1>From my heart to yours.</h1>
+
+    <article class="letter-paper">
+
+        <h2>My dearest Mitali,</h2>
+
+        <p id="typedLetter"></p>
+
+        <div class="signature">
+            Always, your Neet ♡
+        </div>
+
+    </article>
+
+    <button onclick="finishLetter()">
+        Read the whole letter
+    </button>
+
+    <button onclick="showScene(6)">
+        The future I dream of 🌙
+    </button>
+
+</section>
+
+<!-- SCENE 6: OUR FUTURE -->
+
+<section class="scene" id="scene6">
+
+    <div class="eyebrow">Memories waiting to happen</div>
+
+    <h1>A little future with you.</h1>
+
+    <p>
+        I don't just want to share the exciting
+        moments with you. I want the ordinary ones too.
+    </p>
+
+    <div class="scrapbook">
+
+        <button class="polaroid" onclick="memoryBurst()">
+            <span class="memory-art">🚗🌄</span>
+            <strong>Long drives</strong>
+            <small>Music, laughter and no hurry to get home.</small>
+        </button>
+
+        <button class="polaroid" onclick="memoryBurst()">
+            <span class="memory-art">☕💕</span>
+            <strong>Slow mornings</strong>
+            <small>Coffee and conversations about everything.</small>
+        </button>
+
+        <button class="polaroid" onclick="memoryBurst()">
+            <span class="memory-art">✈️🌍</span>
+            <strong>New adventures</strong>
+            <small>Discovering beautiful places together.</small>
+        </button>
+
+        <button class="polaroid" onclick="memoryBurst()">
+            <span class="memory-art">🍳❤️</span>
+            <strong>Little everyday moments</strong>
+            <small>Cooking, laughing and making a beautiful mess.</small>
+        </button>
+
+        <button class="polaroid" onclick="memoryBurst()">
+            <span class="memory-art">🌙✨</span>
+            <strong>Under the stars</strong>
+            <small>Talking about our dreams until we fall asleep.</small>
+        </button>
+
+        <button class="polaroid" onclick="memoryBurst()">
+            <span class="memory-art">🏡🫂</span>
+            <strong>Being there</strong>
+            <small>Through happiness, struggles and everything in between.</small>
+        </button>
+
+    </div>
+
+    <h2>
+        My dreams. My happiness. My struggles.<br>
+        All the little chapters of my life.
+    </h2>
+
+    <p>
+        I'd love to share them with you.
+    </p>
+
+    <div class="hug-area">
+
+        <h2>Before we go any further...</h2>
+
+        <p class="small">
+            Press and hold the heart for a virtual hug.
+        </p>
+
+        <button class="hug-heart" id="hugHeart"
+                aria-label="Press and hold for a virtual hug">
+            💗
+        </button>
+
+        <div class="hug-track">
+            <div id="hugFill"></div>
+        </div>
+
+        <p id="hugMessage" aria-live="polite">
+            Sending a little warmth your way.
+        </p>
+
+        <button onclick="completeHug()">
+            Send me a hug 🫂
+        </button>
+
+    </div>
+
+    <button onclick="showScene(7)">
+        One last thing, my love...
+    </button>
+
+</section>
+
+<!-- SCENE 7: THE CINEMATIC CONFESSION -->
+
+<section class="scene" id="scene7">
+
+    <div class="eyebrow">My favourite love story</div>
+
+    <div id="finalWords">
+
+        <p class="finale-line">
+            If someone asked me what my favourite
+            love story was...
+        </p>
+
+        <p class="finale-line">
+            I wouldn't name a movie or a book.
+        </p>
+
+        <h1 class="finale-line">
+            I'd tell them about us.
+        </h1>
+
+        <p class="finale-line">
+            Because mine started with a little Hi
+            on Snapchat.
+        </p>
+
+        <p class="finale-line">
+            Then came our chats.
+            Our calls. Our FaceTime.
+        </p>
+
+        <p class="finale-line">
+            And somewhere between all those little moments...
+        </p>
+
+        <h2 class="finale-line">
+            You became my favourite part of life.
+        </h2>
+
+        <svg class="finale-heart finale-line"
+             id="finalHeart"
+             viewBox="0 0 320 270"
+             aria-label="A heart made of stars">
+
+            <g id="heartStars"></g>
+
+            <text x="160" y="120"
+                  fill="#ffd5e5"
+                  font-family="Georgia"
+                  font-size="23"
+                  text-anchor="middle">
+                Neet &amp; Mitali
+            </text>
+
+            <text x="160" y="155"
+                  fill="#ff9dc9"
+                  font-size="30"
+                  text-anchor="middle">
+                ∞
+            </text>
+
+        </svg>
+
+        <p class="finale-line">
+            I know I say I love you every day.
+        </p>
+
+        <p class="finale-line">
+            But today, I wanted you to feel
+            a little more of what those words mean to me.
+        </p>
+
+        <h1 class="finale-line">
+            I love you, Mitali.
+        </h1>
+
+        <p class="finale-line">
+            In every little moment.
+            In every chapter.
+            In the beautiful days and the difficult ones.
+        </p>
+
+        <p class="finale-line">
+            Forever isn't just a word.
+            It's a journey I'd love to share with you.
+        </p>
+
+        <div class="infinity finale-line">♡ ∞ ♡</div>
+
+        <h2 class="finale-line">
+            Always, your Neet. ❤️
+        </h2>
+
+    </div>
+
+    <div id="finalButtons">
+
+        <button onclick="playVoice()" id="voiceButton">
+            A little message in my voice 🎧
+        </button>
+
+        <button onclick="fireworks(120)">
+            More love for you 💗
+        </button>
+
+        <button onclick="restartStory()">
+            Relive our little universe ↻
+        </button>
+
+        <p class="small">
+            One little Hi. A lifetime of possibilities.
+        </p>
+
+    </div>
+
+    <button id="skipFinale" onclick="finishFinale()">
+        Reveal my whole confession
+    </button>
+
+</section>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const reduced = matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+const symbols = ["♡", "💗", "🌸", "🦋", "✨", "💕", "🌹"];
+
+let currentScene = 1;
+let sceneVersion = 0;
+let opening = false;
+let letterTimer;
+let finaleTimers = [];
+let hugTimer;
+let hugAmount = 0;
+
+const music = $("music");
+const voice = $("voice");
+
+music.volume = .35;
+
+/* Background galaxy */
+
+for (let i = 0; i < 200; i++) {
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    const size = Math.random() * 2.8 + .5;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    $("sky").appendChild(star);
+}
+
+if (!reduced) {
+
+    setInterval(() => {
+        const star = document.createElement("span");
+
+        star.className = "shooting";
+        star.style.left = Math.random() * 70 + 30 + "%";
+        star.style.top = Math.random() * 40 + "%";
+
+        $("sky").appendChild(star);
+
+        setTimeout(() => star.remove(), 2200);
+    }, 5000);
+
+    setInterval(() => {
+        const petal = document.createElement("span");
+
+        petal.className = "floating";
+        petal.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.fontSize = Math.random() * 18 + 12 + "px";
+        petal.style.animationDuration = Math.random() * 5 + 7 + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 13000);
+    }, 850);
+}
+
+/* Music */
+
+function startMusic() {
+    music.play().catch(() => {
+        $("musicButton").textContent = "♫ Play music";
+    });
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        startMusic();
+    } else {
+        music.pause();
+    }
+}
+
+music.addEventListener("play", () => {
+    $("musicButton").textContent = "♫ Pause music";
+});
+
+music.addEventListener("pause", () => {
+    $("musicButton").textContent = "♫ Play music";
+});
+
+music.addEventListener("error", () => {
+    $("musicButton").textContent = "♫ Add song.mp3";
+});
+
+/* Navigation */
+
+function showScene(number) {
+
+    sceneVersion++;
+    currentScene = number;
+
+    clearInterval(letterTimer);
+    clearInterval(hugTimer);
+
+    finaleTimers.forEach(clearTimeout);
+    finaleTimers = [];
+
+    document.querySelectorAll(".scene").forEach(scene => {
+        scene.classList.remove("active");
+    });
+
+    $("scene" + number).classList.add("active");
+
+    $("progress").style.width = number / 7 * 100 + "%";
+
+    $("chapter").textContent =
+        String(number).padStart(2, "0") + " / 07";
+
+    window.scrollTo(0, 0);
+
+    if (number === 2) animateChat();
+    if (number === 5) typeLetter();
+    if (number === 7) startFinale();
+}
+
+/* Opening envelope */
+
+function openEnvelope() {
+
+    if (opening) return;
+
+    opening = true;
+
+    startMusic();
+
+    $("envelope").classList.add("open");
+
+    setTimeout(() => {
+        showScene(2);
+    }, reduced ? 0 : 1700);
+}
+
+/* Animated story — not an exact chat transcript */
+
+const chatStory = [
+    ["sent", "Hi 👋"],
+    ["received", "And a little conversation began..."],
+    ["sent", "Then came more chats 💬"],
+    ["received", "Calls and FaceTime 📞"],
+    ["sent", "And our daily I love you ❤️"],
+    ["received", "One little Hi changed so much."]
+];
+
+function animateChat() {
+
+    const version = sceneVersion;
+
+    $("messages").innerHTML = "";
+
+    chatStory.forEach((item, i) => {
+
+        setTimeout(() => {
+
+            if (version !== sceneVersion) return;
+
+            const bubble = document.createElement("div");
+
+            bubble.className = "bubble " + item[0];
+            bubble.textContent = item[1];
+
+            $("messages").appendChild(bubble);
+
+        }, reduced ? 0 : i * 950);
+    });
+}
+
+/* Heart-shaped constellation */
+
+const memories = [
+    ["Snapchat", "One little Hi. The beginning of my favourite story."],
+    ["Our chats", "When your messages became my favourite notifications."],
+    ["Our calls", "When hearing your voice became the best part of my day."],
+    ["FaceTime", "When seeing your smile became something I always looked forward to."],
+    ["I love you", "Three little words that mean so much because they're from you."],
+    ["You & me", "Somewhere along the way, you became my favourite part of life."]
+];
+
+const svgNS = "http://www.w3.org/2000/svg";
+
+const litStars = new Set();
+
+function heartPoint(t, scale, cx, cy) {
+    return {
+        x: cx + scale * 16 * Math.pow(Math.sin(t), 3),
+        y: cy - scale * (
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t)
+        )
+    };
+}
+
+const points = [];
+
+for (let i = 0; i < 36; i++) {
+    points.push(
+        heartPoint(i * Math.PI * 2 / 36, 7.8, 160, 130)
+    );
+}
+
+points.forEach((p, i) => {
+
+    const next = points[(i + 1) % points.length];
+
+    const line = document.createElementNS(svgNS, "line");
+
+    line.setAttribute("x1", p.x);
+    line.setAttribute("y1", p.y);
+    line.setAttribute("x2", next.x);
+    line.setAttribute("y2", next.y);
+
+    $("constellationLines").appendChild(line);
+
+    const circle = document.createElementNS(svgNS, "circle");
+
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", i % 6 === 0 ? 6 : 2.3);
+
+    if (i % 6 === 0) {
+
+        const index = i / 6;
+
+        circle.id = "memoryStar" + index;
+
+        circle.addEventListener("click", () => {
+            revealStar(index);
+        });
+    }
+
+    $("constellationStars").appendChild(circle);
+});
+
+memories.forEach((memory, index) => {
+
+    const button = document.createElement("button");
+
+    button.textContent = "✦ " + memory[0];
+
+    button.onclick = () => revealStar(index);
+
+    $("starControls").appendChild(button);
+});
+
+function revealStar(index) {
+
+    litStars.add(index);
+
+    $("memoryStar" + index).classList.add("lit");
+
+    $("starMessage").textContent = memories[index][1];
+
+    if (litStars.size === memories.length) {
+
+        $("constellation").classList.add("complete");
+
+        fireworks(45);
+    }
+}
+
+/* Fifty love notes */
+
+const loveNotes = [
+    "You are my favourite notification.",
+    "Your smile makes ordinary days beautiful.",
+    "I could listen to your voice for hours.",
+    "One little Hi brought me so much happiness.",
+    "You still give me butterflies.",
+    "My favourite part of the day is talking to you.",
+    "I love the way we can talk about everything and nothing.",
+    "You make my heart smile.",
+    "If I could choose again, I'd choose you.",
+    "You are my favourite little surprise from life.",
+    "I wish I could hug you right now.",
+    "Your happiness matters to me.",
+    "I want to celebrate every little achievement with you.",
+    "You make love feel like something beautiful.",
+    "I hope you never forget how special you are.",
+    "Even ordinary conversations with you feel special.",
+    "I'm grateful for every call we share.",
+    "I love our little moments.",
+    "I hope your dreams come true.",
+    "I'd love to be beside you through the difficult days.",
+    "You are beautiful simply being yourself.",
+    "I love hearing about your day.",
+    "Your laughter is a beautiful sound.",
+    "I want more memories with you.",
+    "Thank you for being Mitali.",
+    "My heart is grateful our paths crossed.",
+    "You deserve all the happiness in the world.",
+    "I hope this note made you smile.",
+    "You don't have to be perfect to be loved.",
+    "I love the comfort of talking to you.",
+    "I'd choose our story over any movie.",
+    "I want to share sunsets with you.",
+    "I want to share slow mornings with you.",
+    "I want to laugh with you until our cheeks hurt.",
+    "I want to hear all about your dreams.",
+    "You make three little words mean so much.",
+    "I hope we keep making each other smile.",
+    "Every little moment with you matters.",
+    "I'm sending you the biggest virtual hug.",
+    "You make my world a little brighter.",
+    "I want to discover new places with you.",
+    "I love the way our story began.",
+    "I hope you always feel appreciated.",
+    "You are more special than words can explain.",
+    "Even a little message from you can make my day.",
+    "I love you in the quiet moments too.",
+    "I want to share life's journey with you.",
+    "Out of millions of stars, my heart looks for you.",
+    "One little Hi. So many beautiful possibilities.",
+    "I love you, Mitali. Always, your Neet."
+];
+
+let noteOrder = [];
+let notesSeen = 0;
+
+function shuffleNotes() {
+
+    noteOrder = [...loveNotes];
+
+    for (let i = noteOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [noteOrder[i], noteOrder[j]] =
+            [noteOrder[j], noteOrder[i]];
+    }
+}
+
+shuffleNotes();
+
+for (let i = 0; i < 17; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "jar-heart";
+    heart.textContent = i % 3 === 0 ? "✦" : "♥";
+
+    heart.style.left = 12 + Math.random() * 135 + "px";
+    heart.style.top = 15 + Math.random() * 180 + "px";
+    heart.style.transform = "rotate(" + (Math.random() * 70 - 35) + "deg)";
+
+    $("jar").appendChild(heart);
+}
+
+function newLoveNote() {
+
+    if (!noteOrder.length) {
+        shuffleNotes();
+        notesSeen = 0;
+    }
+
+    $("loveNote").textContent = noteOrder.pop();
+
+    notesSeen++;
+
+    $("noteCount").textContent =
+        notesSeen + " of 50 little notes discovered";
+
+    fireworks(12);
+}
+
+/* Handwritten letter */
+
+const letterText = `I know we say "I love you" to each other every day on calls, but sometimes those three little words feel too small for everything I feel.
+
+It all started with a simple Hi on Snapchat. Then came the chats, the calls, the FaceTime, and all the little moments that slowly made you my favourite part of life.
+
+Mitali, I don't just want to be a part of your day. I want to share my journey with you.
+
+My happiness, my struggles, my dreams, my adventures, my silly jokes and even the most ordinary days.
+
+I want to celebrate your achievements, support your dreams, and be someone you can share your feelings with.
+
+If I could go back to the beginning, I would choose that same Hi, that same conversation, and you, all over again.
+
+I love you, baby. More than this little website could ever explain.`;
+
+function typeLetter() {
+
+    clearInterval(letterTimer);
+
+    $("typedLetter").textContent = "";
+
+    if (reduced) {
+        finishLetter();
+        return;
+    }
+
+    let index = 0;
+
+    letterTimer = setInterval(() => {
+
+        index += 3;
+
+        $("typedLetter").textContent =
+            letterText.slice(0, index);
+
+        if (index >= letterText.length) {
+            clearInterval(letterTimer);
+        }
+
+    }, 35);
+}
+
+function finishLetter() {
+
+    clearInterval(letterTimer);
+
+    $("typedLetter").textContent = letterText;
+}
+
+/* Scrapbook */
+
+function memoryBurst() {
+    fireworks(25);
+}
+
+/* Press-and-hold virtual hug */
+
+function beginHug(event) {
+
+    if (event) event.preventDefault();
+
+    clearInterval(hugTimer);
+
+    hugAmount = 0;
+
+    $("hugFill").style.width = "0%";
+
+    hugTimer = setInterval(() => {
+
+        hugAmount += 2;
+
+        $("hugFill").style.width =
+            Math.min(hugAmount, 100) + "%";
+
+        if (hugAmount >= 100) {
+            completeHug();
+        }
+
+    }, 35);
+}
+
+function endHug() {
+
+    clearInterval(hugTimer);
+
+    if (hugAmount < 100) {
+        $("hugFill").style.width = "0%";
+    }
+}
+
+function completeHug() {
+
+    clearInterval(hugTimer);
+
+    hugAmount = 100;
+
+    $("hugFill").style.width = "100%";
+
+    $("hugMessage").textContent =
+        "Hug delivered! 🫂 If you were beside me, I'd hold you close and tell you how much I love you.";
+
+    fireworks(55);
+}
+
+$("hugHeart").addEventListener("pointerdown", beginHug);
+
+window.addEventListener("pointerup", endHug);
+
+window.addEventListener("pointercancel", endHug);
+
+$("hugHeart").addEventListener("keydown", event => {
+
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        completeHug();
+    }
+});
+
+/* Final heart made from stars */
+
+for (let i = 0; i < 125; i++) {
+
+    const p = heartPoint(
+        i * Math.PI * 2 / 125,
+        8,
+        160,
+        120
+    );
+
+    const circle = document.createElementNS(svgNS, "circle");
+
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", Math.random() * 1.7 + 1);
+
+    circle.style.animationDelay = Math.random() * 3 + "s";
+
+    $("heartStars").appendChild(circle);
+}
+
+/* Cinematic confession */
+
+function startFinale() {
+
+    const lines = document.querySelectorAll(".finale-line");
+
+    lines.forEach(line => line.classList.remove("reveal"));
+
+    $("finalButtons").style.display = "none";
+    $("skipFinale").style.display = "";
+
+    music.volume = .18;
+
+    if (reduced) {
+        finishFinale();
+        return;
+    }
+
+    lines.forEach((line, index) => {
+
+        const timer = setTimeout(() => {
+
+            line.classList.add("reveal");
+
+            line.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            if (index === 7) fireworks(70);
+
+            if (index === lines.length - 1) {
+                finishFinale();
+            }
+
+        }, 700 + index * 2200);
+
+        finaleTimers.push(timer);
+    });
+}
+
+function finishFinale() {
+
+    finaleTimers.forEach(clearTimeout);
+
+    finaleTimers = [];
+
+    document.querySelectorAll(".finale-line").forEach(line => {
+        line.classList.add("reveal");
+    });
+
+    $("skipFinale").style.display = "none";
+
+    $("finalButtons").style.display = "block";
+
+    fireworks(120);
+
+    music.volume = .35;
+
+    $("finalButtons").scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "end"
+    });
+}
+
+/* Optional personal voice recording */
+
+function playVoice() {
+
+    music.volume = .07;
+
+    voice.currentTime = 0;
+
+    voice.play().then(() => {
+
+        $("voiceButton").textContent =
+            "Listening to your Neet ❤️";
+
+    }).catch(() => {
+
+        music.volume = .35;
+
+        $("voiceButton").textContent =
+            "Voice recording not added yet";
+    });
+}
+
+voice.addEventListener("ended", () => {
+
+    music.volume = .35;
+
+    $("voiceButton").textContent =
+        "Listen to my voice again 🎧";
+
+    fireworks(50);
+});
+
+voice.addEventListener("error", () => {
+    music.volume = .35;
+});
+
+/* Heart fireworks */
+
+function fireworks(amount = 80) {
+
+    if (reduced) return;
+
+    for (let i = 0; i < amount; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "firework";
+
+        particle.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        particle.style.left = "50vw";
+        particle.style.top = "50vh";
+        particle.style.fontSize = Math.random() * 25 + 12 + "px";
+
+        particle.style.setProperty(
+            "--x",
+            (Math.random() - .5) * innerWidth + "px"
+        );
+
+        particle.style.setProperty(
+            "--y",
+            (Math.random() - .5) * innerHeight + "px"
+        );
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 2600);
+    }
+}
+
+/* Replay */
+
+function restartStory() {
+
+    opening = false;
+
+    $("envelope").classList.remove("open");
+
+    voice.pause();
+
+    music.volume = .35;
+
+    litStars.clear();
+
+    $("constellation").classList.remove("complete");
+
+    document.querySelectorAll(".constellation circle").forEach(star => {
+        star.classList.remove("lit");
+    });
+
+    $("starMessage").textContent =
+        "Every star has a little story.";
+
+    shuffleNotes();
+
+    notesSeen = 0;
+
+    $("noteCount").textContent =
+        "0 of 50 little notes discovered";
+
+    $("loveNote").textContent =
+        "Tap the jar to discover a little love note.";
+
+    hugAmount = 0;
+
+    $("hugFill").style.width = "0%";
+
+    $("hugMessage").textContent =
+        "Sending a little warmth your way.";
+
+    showScene(1);
+}
+
+showScene(1);
+
+</script>
+
+</body>
+</html>
